@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RetroVerse – Tienda de Objetos Vintage</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dark:    #1a1a1a;
+      --darker:  #111111;
+      --darkest: #0a0a0a;
+      --card:    #1e1e1e;
+      --border:  #2e2e2e;
+      --primary: #ffffff;
+      --primary-light: #f0f0f0;
+      --accent:  #e53935;
+      --accent2: #ff5252;
+      --neon:    #ffffff;
+      --text:    #e8e8e8;
+      --muted:   #888888;
+      --subtle:  #c0c0c0;
+    }
+
+    body {
+      background: var(--darkest);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      background: rgba(10,10,10,0.97);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.6);
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-light);
+      letter-spacing: 3px;
+      text-decoration: none;
+      text-shadow: 0 0 10px rgba(255,255,255,0.15);
+    }
+    .logo span { color: var(--subtle); font-weight: 300; text-shadow: none; }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 7px 16px;
+      gap: 8px;
+      flex: 1;
+      max-width: 380px;
+      margin-left: 20px;
+      transition: border-color .2s;
+    }
+    .nav-search:focus-within { border-color: var(--primary); box-shadow: 0 0 8px rgba(255,255,255,0.08); }
+    .nav-search input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 14px;
+      width: 100%;
+    }
+    .nav-search input::placeholder { color: #555555; }
+    .nav-search i { color: var(--muted); font-size: 16px; }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      margin-left: auto;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--primary-light); }
+    .nav-links a.active { color: var(--primary-light); }
+
+    .sell-nav-btn {
+      background: var(--accent);
+      color: #0a0a0a;
+      border: none;
+      border-radius: 20px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity .2s, box-shadow .2s;
+      box-shadow: 0 2px 12px rgba(255,255,255,0.12);
+      letter-spacing: .5px;
+    }
+    .sell-nav-btn:hover { opacity: .88; box-shadow: 0 4px 20px rgba(255,255,255,0.18); }
+
+    .cart-btn {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all .2s;
+      box-shadow: none;
+    }
+    .cart-btn:hover { background: var(--primary); color: #0a0a0a; border-color: var(--primary); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(180deg, #0a0a0a 0%, #141414 60%, #1a1a1a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 44px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(229,57,53,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-text h1 {
+      font-size: 38px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+    .hero-text p {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.6;
+    }
+    .hero-badge {
+      background: rgba(21,10,40,0.8);
+      border: 1px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px 28px;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+    .hero-badge .num { font-size: 34px; font-weight: 800; color: var(--primary-light); text-shadow: 0 0 10px rgba(255,255,255,0.15); }
+    .hero-badge .label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* FILTERS */
+    .filters-bar {
+      background: #141414;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 7px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .filter-btn:hover { border-color: var(--primary); color: var(--primary-light); }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0a0a0a;
+      border-color: transparent;
+      font-weight: 700;
+      box-shadow: 0 2px 12px rgba(255,255,255,0.10);
+    }
+
+    .sort-wrap {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .sort-wrap select {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      color: var(--subtle);
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* RESULTS BAR */
+    .results-bar {
+      padding: 10px 32px;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--dark);
+      border-bottom: 1px solid var(--border);
+    }
+    .results-bar span { color: var(--primary-light); font-weight: 600; }
+
+    /* GRID */
+    .catalog {
+      padding: 24px 32px;
+      background: var(--dark);
+      min-height: 400px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    /* CARDS */
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color .2s, transform .15s, box-shadow .2s;
+    }
+    .product-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+    }
+
+    .card-img {
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #111111, #1e1e1e);
+      font-size: 48px;
+      position: relative;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 10px;
+    }
+    .badge-new { background: var(--accent); color: #fff; }
+    .badge-used { background: #282828; color: var(--muted); }
+    .badge-mine { background: var(--accent); color: #fff; }
+
+    .card-fav {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(0,0,0,.4);
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #aaa;
+      font-size: 14px;
+      transition: color .2s;
+    }
+    .card-fav:hover { color: var(--accent2); }
+    .card-fav.active { color: var(--accent2); }
+
+    .card-body { padding: 14px; }
+    .card-cat {
+      font-size: 10px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 5px;
+    }
+    .card-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .card-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      gap: 8px;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-price {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary-light);
+    }
+    .btn-add {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary-light);
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-add:hover { background: var(--primary); color: #0a0a0a; }
+
+    /* EMPTY */
+    .empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+    .empty i { font-size: 48px; display: block; margin-bottom: 12px; }
+
+    /* MODAL BASE */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.82);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    /* MODAL PRODUCTO */
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--primary);
+      border-radius: 18px;
+      padding: 28px;
+      max-width: 480px;
+      width: 90%;
+      position: relative;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 20px;
+      cursor: pointer;
+      transition: color .2s;
+    }
+    .modal-close:hover { color: var(--accent); }
+    .modal-icon { font-size: 64px; text-align: center; margin-bottom: 16px; }
+    .modal h2 { font-size: 20px; font-weight: 700; color: var(--primary-light); margin-bottom: 6px; }
+    .modal-meta { font-size: 13px; color: var(--muted); margin-bottom: 14px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .modal-desc { font-size: 14px; color: #aaaaaa; line-height: 1.7; margin-bottom: 20px; }
+    .modal-registro {
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .modal-registro h4 { font-size: 11px; color: var(--primary); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+    .modal-row { display: flex; justify-content: space-between; font-size: 12px; padding: 5px 0; border-bottom: 1px solid #282828; }
+    .modal-row:last-child { border-bottom: none; }
+    .modal-row .k { color: var(--muted); }
+    .modal-row .v { color: var(--subtle); font-weight: 500; }
+    .modal-footer { display: flex; gap: 10px; }
+    .btn-modal-add {
+      flex: 1;
+      background: var(--accent);
+      color: #0a0a0a;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity .2s, box-shadow .2s;
+      box-shadow: 0 3px 14px rgba(255,255,255,0.12);
+    }
+    .btn-modal-add:hover { opacity: .88; box-shadow: 0 5px 22px rgba(255,255,255,0.18); }
+    .btn-modal-fav {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-modal-fav:hover { border-color: var(--accent2); color: var(--accent2); }
+
+    /* MODAL VENDER */
+    .sell-modal {
+      background: var(--card);
+      border: 1px solid var(--primary);
+      border-radius: 18px;
+      padding: 32px;
+      max-width: 540px;
+      width: 95%;
+      position: relative;
+      box-shadow: 0 8px 50px rgba(0,0,0,0.75);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .sell-modal::-webkit-scrollbar { width: 5px; }
+    .sell-modal::-webkit-scrollbar-track { background: #141414; }
+    .sell-modal::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .sell-modal-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+    .sell-modal-header h2 {
+      font-size: 20px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+    .sell-modal-header .badge-step {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 10px;
+      margin-left: auto;
+    }
+
+    /* IMAGE UPLOAD */
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .2s;
+      background: #1a1a1a;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .upload-zone:hover, .upload-zone.drag-over {
+      border-color: var(--primary);
+      background: #181818;
+      box-shadow: 0 0 16px rgba(255,255,255,0.06);
+    }
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .upload-icon { font-size: 36px; margin-bottom: 8px; }
+    .upload-zone p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .upload-zone p strong { color: var(--primary-light); }
+    .upload-preview {
+      display: none;
+      width: 100%;
+      max-height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .upload-filename { font-size: 12px; color: var(--accent); margin-top: 8px; display: none; }
+
+    /* FORM FIELDS */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: #1a1a1a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      outline: none;
+      font-family: inherit;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 8px rgba(255,255,255,0.08);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #555555; }
+    .form-group select option { background: #1e1e1e; }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    .sell-footer {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+    .btn-sell-cancel {
+      flex: 0 0 auto;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-sell-cancel:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sell-submit {
+      flex: 1;
+      background: var(--accent);
+      color: #0a0a0a;
+      border: none;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity .2s, box-shadow .2s;
+      box-shadow: 0 3px 14px rgba(255,255,255,0.12);
+      letter-spacing: .5px;
+    }
+    .btn-sell-submit:hover { opacity: .87; box-shadow: 0 5px 24px rgba(255,255,255,0.18); }
+
+    /* PRICE PREFIX */
+    .input-prefix { position: relative; }
+    .input-prefix span {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary-light);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .input-prefix input { padding-left: 26px; }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent);
+      color: #0a0a0a;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 400;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all .3s;
+      pointer-events: none;
+      box-shadow: 0 4px 20px rgba(255,255,255,0.15);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* FOOTER */
+    footer {
+      background: var(--darker);
+      border-top: 1px solid var(--border);
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer .logo-f { color: var(--primary-light); font-weight: 700; letter-spacing: 2px; }
+
+    /* REGISTRO SECTION */
+    .registro-section {
+      background: var(--darker);
+      border-top: 1px solid var(--border);
+      padding: 24px 32px;
+    }
+    .registro-section h3 { font-size: 14px; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+    .registro-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .registro-table th { text-align: left; color: var(--muted); font-weight: 600; padding: 6px 12px; border-bottom: 1px solid var(--border); }
+    .registro-table td { padding: 7px 12px; border-bottom: 1px solid #141414; color: #aaaaaa; }
+    .registro-table tr:hover td { background: #1a1a1a; }
+    .clave-badge { background: var(--accent); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">RETRO<span>VERSE</span></a>
+  <div class="nav-search">
+    <i class="ti ti-search"></i>
+    <input type="text" id="searchInput" placeholder="Buscar artículo retro...">
+  </div>
+  <div class="nav-links">
+    <a href="#" class="active">Catálogo</a>
+    <a href="#registro-section">Registro</a>
+    <button class="sell-nav-btn" onclick="openSellModal()">
+      <i class="ti ti-plus"></i> Publicar artículo
+    </button>
+    <button class="cart-btn" onclick="showToast('🛒 Carrito: ' + cartCount + ' artículo(s)')">
+      <i class="ti ti-shopping-cart"></i>
+      <span id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <h1>RetroVerse</h1>
+    <p>Marketplace de objetos vintage, coleccionables y tecnología retro. Encontrá piezas únicas de otras épocas con historia.</p>
+  </div>
+  <div class="hero-badge">
+    <div class="num" id="hero-count">8</div>
+    <div class="label">artículos disponibles</div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters-bar">
+  <button class="filter-btn active" onclick="filter('all', this)">Todos</button>
+  <button class="filter-btn" onclick="filter('tecnologia', this)">Tecnología</button>
+  <button class="filter-btn" onclick="filter('musica', this)">Música</button>
+  <button class="filter-btn" onclick="filter('cine', this)">Cine</button>
+  <button class="filter-btn" onclick="filter('juguetes', this)">Juguetes</button>
+  <button class="filter-btn" onclick="filter('ropa', this)">Ropa</button>
+  <div class="sort-wrap">
+    <span>Ordenar:</span>
+    <select onchange="sortBy(this.value)">
+      <option value="default">Relevancia</option>
+      <option value="price-asc">Precio ↑</option>
+      <option value="price-desc">Precio ↓</option>
+      <option value="year-asc">Año ↑</option>
+      <option value="year-desc">Año ↓</option>
+    </select>
+  </div>
+</div>
+
+<div class="results-bar" id="resultsBar">Mostrando <span>8</span> artículos</div>
+
+<!-- CATALOG -->
+<div class="catalog">
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- REGISTRO -->
+<div class="registro-section" id="registro-section">
+  <h3>📋 Estructura del Registro – PRODUCTO</h3>
+  <table class="registro-table">
+    <thead>
+      <tr>
+        <th>Campo</th>
+        <th>Tipo</th>
+        <th>Tamaño</th>
+        <th>Descripción</th>
+        <th>Rol</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>idProducto</strong></td><td>AN</td><td>(6)</td><td>Código único del artículo (ej: RV-001)</td><td><span class="clave-badge">CLAVE</span></td></tr>
+      <tr><td>nombre</td><td>AN</td><td>(50)</td><td>Nombre del artículo retro</td><td>—</td></tr>
+      <tr><td>categoria</td><td>Conjunto</td><td>—</td><td>("Tecnología", "Música", "Cine", "Juguetes", "Ropa")</td><td>—</td></tr>
+      <tr><td>precio</td><td>N</td><td>(8,2)</td><td>Precio de venta en pesos argentinos</td><td>—</td></tr>
+      <tr><td>anioOrigen</td><td>N</td><td>(4)</td><td>Año de fabricación/edición original</td><td>—</td></tr>
+      <tr><td>estado</td><td>Conjunto</td><td>—</td><td>("Nuevo", "Usado-Bueno", "Usado-Regular")</td><td>—</td></tr>
+      <tr><td>vendedor</td><td>AN</td><td>(30)</td><td>Nombre de usuario del vendedor</td><td>—</td></tr>
+      <tr><td>descripcion</td><td>AN</td><td>(200)</td><td>Descripción detallada del artículo</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div><span class="logo-f">RETROVERSE</span> · e-Commerce de objetos vintage y retro</div>
+  <div>ISI · Algoritmos y Estructuras de Datos 2026 · Actividad Formativa N°2</div>
+</footer>
+
+<!-- MODAL PRODUCTO -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModalDirect()"><i class="ti ti-x"></i></button>
+    <div class="modal-icon" id="m-icon"></div>
+    <h2 id="m-name"></h2>
+    <div class="modal-meta">
+      <span><i class="ti ti-tag"></i> <span id="m-cat"></span></span>
+      <span><i class="ti ti-calendar"></i> <span id="m-year"></span></span>
+      <span><i class="ti ti-user"></i> <span id="m-seller"></span></span>
+    </div>
+    <p class="modal-desc" id="m-desc"></p>
+    <div class="modal-registro">
+      <h4>Registro del producto</h4>
+      <div class="modal-row"><span class="k">idProducto (clave)</span><span class="v" id="m-id"></span></div>
+      <div class="modal-row"><span class="k">estado</span><span class="v" id="m-estado"></span></div>
+      <div class="modal-row"><span class="k">precio</span><span class="v" id="m-precio"></span></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-add" id="m-btn">🛒 Agregar al carrito</button>
+      <button class="btn-modal-fav">♡</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL VENDER -->
+<div class="modal-overlay" id="sellModal" onclick="closeSellModal(event)">
+  <div class="sell-modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeSellModalDirect()"><i class="ti ti-x"></i></button>
+
+    <div class="sell-modal-header">
+      <span style="font-size:24px">✨</span>
+      <h2>Publicar artículo</h2>
+      <span class="badge-step">Nuevo aviso</span>
+    </div>
+
+    <!-- UPLOAD FOTO -->
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" id="fileInput" accept="image/*" onchange="handleFileSelect(event)">
+      <div class="upload-icon">🖼️</div>
+      <p><strong>Subí una foto de tu artículo</strong><br>Arrastrá y soltá o hacé clic para seleccionar<br><span style="font-size:11px;color:#666666">JPG, PNG, WEBP · Máx. 5MB</span></p>
+      <img class="upload-preview" id="uploadPreview" alt="Vista previa">
+      <div class="upload-filename" id="uploadFilename"></div>
+    </div>
+
+    <!-- DATOS DEL PRODUCTO -->
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Nombre del artículo *</label>
+        <input type="text" id="s-nombre" placeholder="Ej: Walkman Sony WM-10" maxlength="50">
+      </div>
+      <div class="form-group">
+        <label>Categoría *</label>
+        <select id="s-categoria">
+          <option value="">Seleccioná...</option>
+          <option value="tecnologia">Tecnología</option>
+          <option value="musica">Música</option>
+          <option value="cine">Cine</option>
+          <option value="juguetes">Juguetes</option>
+          <option value="ropa">Ropa</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Estado *</label>
+        <select id="s-estado">
+          <option value="">Seleccioná...</option>
+          <option value="Nuevo">Nuevo</option>
+          <option value="Usado-Bueno">Usado – Bueno</option>
+          <option value="Usado-Regular">Usado – Regular</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Precio (ARS) *</label>
+        <div class="input-prefix">
+          <span>$</span>
+          <input type="number" id="s-precio" placeholder="0" min="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Año de origen</label>
+        <input type="number" id="s-anio" placeholder="Ej: 1985" min="1900" max="2010">
+      </div>
+      <div class="form-group full">
+        <label>Tu nombre de vendedor *</label>
+        <input type="text" id="s-vendedor" placeholder="Ej: VintageCorr" maxlength="30">
+      </div>
+      <div class="form-group full">
+        <label>Descripción *</label>
+        <textarea id="s-descripcion" placeholder="Describí el artículo: estado, historia, qué incluye..." maxlength="200"></textarea>
+      </div>
+    </div>
+
+    <div class="sell-footer">
+      <button class="btn-sell-cancel" onclick="closeSellModalDirect()">Cancelar</button>
+      <button class="btn-sell-submit" onclick="submitProduct()">🚀 Publicar artículo</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const ICONS = {
+  tecnologia: '💾',
+  musica: '🎵',
+  cine: '🎬',
+  juguetes: '🧸',
+  ropa: '👕'
+};
+
+const products = [
+  {id:"RV-001",nombre:"Walkman Sony WM-2",categoria:"tecnologia",precio:18500,anio:1982,estado:"Usado-Bueno",vendedor:"CarlosMG",icon:"🎧",descripcion:"Cassette player icónico de Sony en perfecto estado de funcionamiento. Incluye auriculares originales y estuche."},
+  {id:"RV-002",nombre:"Atari 2600 + joystick",categoria:"tecnologia",precio:32000,anio:1977,estado:"Usado-Regular",vendedor:"RetroGamer",icon:"🕹️",descripcion:"Consola clásica de videojuegos con 6 cartuchos incluidos. Joystick original con palanca firme."},
+  {id:"RV-003",nombre:"Vinilo Pink Floyd – The Wall",categoria:"musica",precio:9500,anio:1979,estado:"Nuevo",vendedor:"DisqueríaVP",icon:"🎵",descripcion:"Edición original en excelente conservación. Doble álbum con encarte interior. Sin rayones."},
+  {id:"RV-004",nombre:"Polaroid OneStep Express",categoria:"tecnologia",precio:14200,anio:1988,estado:"Usado-Bueno",vendedor:"FotoRetro",icon:"📷",descripcion:"Cámara instantánea completamente funcional. Incluye un paquete de película Polaroid 600."},
+  {id:"RV-005",nombre:"Póster Star Wars original",categoria:"cine",precio:7800,anio:1977,estado:"Usado-Bueno",vendedor:"CineClasic",icon:"🎬",descripcion:"Afiche original de estreno de 1977, enmarcado en madera oscura. Mide 60x90cm."},
+  {id:"RV-006",nombre:"Hot Wheels '69 Camaro",categoria:"juguetes",precio:3400,anio:1969,estado:"Nuevo",vendedor:"ToyVault",icon:"🚗",descripcion:"Modelo de colección vintage en caja original sellada. Edición especial de 1969."},
+  {id:"RV-007",nombre:"Chaqueta denim Levis 80s",categoria:"ropa",precio:22000,anio:1985,estado:"Usado-Bueno",vendedor:"VintageClo",icon:"👕",descripcion:"Chaqueta de jean Levi's talle M de los años 80. Parches de época cosidos a mano."},
+  {id:"RV-008",nombre:"Máquina de escribir Olivetti",categoria:"tecnologia",precio:41000,anio:1965,estado:"Usado-Regular",vendedor:"CarlosMG",icon:"⌨️",descripcion:"Olivetti Lettera 22 en color verde oliva. Funciona perfectamente. Incluye cinta nueva."},
+];
+
+let idCounter = 9;
+let current = [...products];
+let activeFilter = 'all';
+let cartCount = 0;
+let favs = new Set();
+
+function render(list) {
+  const grid = document.getElementById('grid');
+  const bar = document.getElementById('resultsBar');
+  const hero = document.getElementById('hero-count');
+  hero.textContent = products.length;
+  bar.innerHTML = `Mostrando <span>${list.length}</span> artículo(s)`;
+
+  if (list.length === 0) {
+    grid.innerHTML = '<div class="empty"><i class="ti ti-mood-empty"></i><p>No hay artículos en esta categoría.</p></div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(p => `
+    <div class="product-card" onclick="openModal('${p.id}')">
+      <div class="card-img">
+        ${p.icon}
+        <span class="card-badge ${p.estado === 'Nuevo' ? 'badge-new' : 'badge-used'}">${p.estado === 'Nuevo' ? 'Nuevo' : 'Usado'}</span>
+        <button class="card-fav ${favs.has(p.id) ? 'active' : ''}" onclick="toggleFav(event,'${p.id}')">
+          <i class="ti ti-heart"></i>
+        </button>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">${p.categoria}</div>
+        <div class="card-name">${p.nombre}</div>
+        <div class="card-meta">
+          <span><i class="ti ti-calendar"></i> ${p.anio || '—'}</span>
+          <span>${p.id}</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-price">$${p.precio.toLocaleString('es-AR')}</span>
+          <button class="btn-add" onclick="addCart(event,'${p.nombre}')">+ Carrito</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filter(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+
+function applyFilters() {
+  let list = activeFilter === 'all' ? [...products] : products.filter(p => p.categoria === activeFilter);
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  if (q) list = list.filter(p => p.nombre.toLowerCase().includes(q) || p.descripcion.toLowerCase().includes(q));
+  current = list;
+  render(list);
+}
+
+function sortBy(val) {
+  let list = [...current];
+  if (val === 'price-asc') list.sort((a,b) => a.precio - b.precio);
+  else if (val === 'price-desc') list.sort((a,b) => b.precio - a.precio);
+  else if (val === 'year-asc') list.sort((a,b) => (a.anio||0) - (b.anio||0));
+  else if (val === 'year-desc') list.sort((a,b) => (b.anio||0) - (a.anio||0));
+  render(list);
+}
+
+function addCart(e, name) {
+  e.stopPropagation();
+  cartCount++;
+  document.getElementById('cart-count').textContent = cartCount;
+  showToast('✔ "' + name + '" agregado al carrito');
+}
+
+function toggleFav(e, id) {
+  e.stopPropagation();
+  if (favs.has(id)) favs.delete(id);
+  else favs.add(id);
+  applyFilters();
+}
+
+function openModal(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('m-icon').textContent = p.icon;
+  document.getElementById('m-name').textContent = p.nombre;
+  document.getElementById('m-cat').textContent = p.categoria;
+  document.getElementById('m-year').textContent = p.anio || '—';
+  document.getElementById('m-seller').textContent = p.vendedor;
+  document.getElementById('m-desc').textContent = p.descripcion;
+  document.getElementById('m-id').textContent = p.id;
+  document.getElementById('m-estado').textContent = p.estado;
+  document.getElementById('m-precio').textContent = '$' + p.precio.toLocaleString('es-AR');
+  document.getElementById('m-btn').onclick = () => { addCartDirect(p.nombre); };
+  document.getElementById('modal').classList.add('open');
+}
+
+function addCartDirect(name) {
+  cartCount++;
+  document.getElementById('cart-count').textContent = cartCount;
+  showToast('✔ "' + name + '" agregado al carrito');
+  closeModalDirect();
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+/* ---- SELL MODAL ---- */
+function openSellModal() {
+  document.getElementById('sellModal').classList.add('open');
+}
+function closeSellModal(e) {
+  if (e.target === document.getElementById('sellModal')) closeSellModalDirect();
+}
+function closeSellModalDirect() {
+  document.getElementById('sellModal').classList.remove('open');
+  resetSellForm();
+}
+function resetSellForm() {
+  ['s-nombre','s-categoria','s-estado','s-precio','s-anio','s-vendedor','s-descripcion'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('uploadPreview').style.display = 'none';
+  document.getElementById('uploadFilename').style.display = 'none';
+  document.getElementById('fileInput').value = '';
+}
+
+function handleFileSelect(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const preview = document.getElementById('uploadPreview');
+  const fname = document.getElementById('uploadFilename');
+  const reader = new FileReader();
+  reader.onload = ev => {
+    preview.src = ev.target.result;
+    preview.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+  fname.textContent = '📎 ' + file.name;
+  fname.style.display = 'block';
+}
+
+// Drag & drop
+const uz = document.getElementById('uploadZone');
+uz.addEventListener('dragover', e => { e.preventDefault(); uz.classList.add('drag-over'); });
+uz.addEventListener('dragleave', () => uz.classList.remove('drag-over'));
+uz.addEventListener('drop', e => {
+  e.preventDefault();
+  uz.classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) {
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    document.getElementById('fileInput').files = dt.files;
+    handleFileSelect({target: {files: [file]}});
+  }
+});
+
+function submitProduct() {
+  const nombre = document.getElementById('s-nombre').value.trim();
+  const categoria = document.getElementById('s-categoria').value;
+  const estado = document.getElementById('s-estado').value;
+  const precio = parseFloat(document.getElementById('s-precio').value);
+  const anio = parseInt(document.getElementById('s-anio').value) || null;
+  const vendedor = document.getElementById('s-vendedor').value.trim();
+  const descripcion = document.getElementById('s-descripcion').value.trim();
+
+  if (!nombre || !categoria || !estado || !precio || !vendedor || !descripcion) {
+    showToast('⚠️ Completá todos los campos obligatorios');
+    return;
+  }
+  if (precio <= 0) { showToast('⚠️ El precio debe ser mayor a 0'); return; }
+
+  const padded = String(idCounter).padStart(3, '0');
+  const newId = 'RV-' + padded;
+  idCounter++;
+
+  products.push({
+    id: newId,
+    nombre,
+    categoria,
+    precio,
+    anio,
+    estado,
+    vendedor,
+    icon: ICONS[categoria] || '📦',
+    descripcion,
+    mine: true
+  });
+
+  closeSellModalDirect();
+  applyFilters();
+  showToast('🎉 "' + nombre + '" publicado exitosamente!');
+}
+
+document.getElementById('searchInput').addEventListener('input', applyFilters);
+
+render(products);
+</script>
+</body>
+</html>
